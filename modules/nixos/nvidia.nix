@@ -3,11 +3,19 @@
   lib,
   ...
 }: {
+  options.wortel.nvidia = {
+    enable = lib.mkEnableOption "Nvidia GPU drivers etc FOR WORTELWORM5 ONLY";
+  };
+
   # see: https://wiki.nixos.org/wiki/NVIDIA
-  # THIS IS MADE SPECIFICLY FOR WORTELWORM5
-  # 
-  # TODO: why does creating an assertion create infinite loop?
-  config = lib.mkIf config.wortel.nvidia {
+  # Specifically made for wortelworm5
+  config = lib.mkIf config.wortel.nvidia.enable {
+    assertions = [
+      {
+        assertion = config.wortel.hostname == "wortelworm5";
+        message = "Wortel's nvidia module is made only for host wortelworm5";
+      }
+    ];
 
     # Load nvidia driver for Xorg and Wayland
     services.xserver.videoDrivers = ["nvidia"];

@@ -5,15 +5,12 @@
   wortel = {
     hostname = "wortelworm5";
 
+    nvidia.enable = true;
+    kanata.enable = true;
+
     gui = true;
-
-    # Note: the fingerprint is working, but it's very finicky and I do not trust it.
-    # fingerprint = true;
-
     cosmic = true;
     niri = true;
-    nvidia = true;
-    kanata = true;
 
     onedrive = true;
     games = true;

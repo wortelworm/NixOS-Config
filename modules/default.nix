@@ -21,11 +21,7 @@
 
     terminalFun = lib.mkEnableOption "Various fun tui's";
 
-    nvidia = lib.mkEnableOption "Nvidia GPU drivers etc FOR WORTELWORM5 ONLY";
-
     onedrive = lib.mkEnableOption "Manual sync for personal and uni onedrive";
-
-    kanata = lib.mkEnableOption "Kanata, keyboard layout custimization, replacing kmonad";
 
     # TODO:
     # homelab services options
@@ -102,14 +98,6 @@
       type = lib.types.str;
       default = "/home/wortelworm/Config-NixOS";
       description = lib.mdDoc "Absolute path to this repository's directory";
-    };
-
-    ensureInstalled = {
-      defaultAll = lib.mkEnableOption "Set default to enabled for all options in this category";
-
-      librariesWGPU = lib.mkEnableOption "Dynamicly linked libraries for web gpu";
-      pythonMachineLearning = lib.mkEnableOption "Python libraries for machine learning stuff";
-      cuda = lib.mkEnableOption "Gpu compute using cudatoolkit";
     };
   };
 
