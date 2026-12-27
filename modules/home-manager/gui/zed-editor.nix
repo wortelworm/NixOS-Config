@@ -70,7 +70,10 @@ in {
       inlay_hints.enabled = true;
 
       languages = {
-        Nix.language_servers = ["nixd" "!nil"];
+        Nix = {
+          language_servers = ["nixd" "!nil"];
+          format_on_save = "on";
+        };
       };
 
       # The lsp and dap must be patched by nixos, so zed is not allowed to download them itself
@@ -88,12 +91,12 @@ in {
         nixd = {
           binary.path = lib.getExe pkgs.nixd;
 
-          # What is the exact diff between `initialization_options` and `settings`?
-          # Through testing only `settings` works for specifying nixd options to evaluate.
-          initialization_options.formatting.command = ["alejandra"];
-          settings.options = {
-            nixos.expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.wortelworm5.options";
-            home-manager.expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.wortelworm5.options.home-manager.users.type.getSubOptions []";
+          settings = {
+            formatting.command = ["alejandra"];
+            options = {
+              nixos.expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.wortelworm5.options";
+              home-manager.expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.wortelworm5.options.home-manager.users.type.getSubOptions []";
+            };
           };
         };
         ruff = lib.mkIf lang.python {
