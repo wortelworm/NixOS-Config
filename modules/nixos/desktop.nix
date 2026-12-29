@@ -78,8 +78,8 @@
     extraPortals = with pkgs; [
       luciole
     ];
-    config.common = {
-      "org.freedesktop.impl.portal.FileChooser" = ["luciole"];
+    config.niri = {
+      "org.freedesktop.impl.portal.FileChooser" = lib.mkForce ["luciole"];
     };
   };
 }
