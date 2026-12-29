@@ -1,24 +1,28 @@
 {
-  lib,
+  config,
   pkgs,
-  wortel,
+  lib,
   ...
-}: {
-  config = lib.mkIf wortel.terminalFun {
-    home.packages = with pkgs; [
+}: let
+  cfg = config.wortel.shell.funs;
+in {
+  options.wortel.shell.funs = {
+    enable = lib.mkEnableOption "fun toys like cava and asciiquarium";
+  };
+
+  config = lib.mkIf cfg.enable {
+    packages = with pkgs; [
       asciiquarium-transparent
+      cava
       cbonsai
       cmatrix
       fastfetch
       sl
-
-      # While I'm testing this, it is in the fun category
-      pijul
     ];
 
-    programs.cava = {
-      enable = true;
-      settings = {
+    xdg.config.files."cava/config" = {
+      generator = lib.generators.toINI {};
+      value = {
         general.sensitivity = 80;
         color = {
           gradient = 1;

@@ -16,6 +16,11 @@
       inputs.nixpkgs.follows = "nixos";
     };
 
+    hjem = {
+      url = "github:feel-co/hjem";
+      inputs.nixpkgs.follows = "nixos";
+    };
+
     nixvim = {
       url = "github:nix-community/nixvim/main";
       inputs.nixpkgs.follows = "nixos";

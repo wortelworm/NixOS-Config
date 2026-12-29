@@ -1,5 +1,6 @@
 {lib, ...}: {
   imports = [
+    ./hjem
     ./home-manager
     ./nixos
     ./overlays

@@ -96,6 +96,7 @@ in {
             options = {
               nixos.expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.wortelworm5.options";
               home-manager.expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.wortelworm5.options.home-manager.users.type.getSubOptions []";
+              hjem.expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.wortelworm5.options.hjem.users.type.getSubOptions []";
             };
           };
         };

@@ -36,6 +36,11 @@
     ensureInstalled.librariesWGPU = true;
   };
 
+  hjem.users.wortelworm.wortel = {
+    shell.enable = true;
+    gui.enable = true;
+  };
+
   imports = [
     ./hardware-configuration.nix
     ../../modules

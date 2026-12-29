@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: {
   services = lib.mkIf config.wortel.gui {
@@ -70,5 +71,15 @@
   programs.niri = lib.mkIf config.wortel.niri {
     enable = true;
     useNautilus = false;
+  };
+  # Configure xdg portal to default luciole if niri is enabled
+  xdg.portal = lib.mkIf config.wortel.niri {
+    enable = true;
+    extraPortals = with pkgs; [
+      luciole
+    ];
+    config.common = {
+      "org.freedesktop.impl.portal.FileChooser" = ["luciole"];
+    };
   };
 }
