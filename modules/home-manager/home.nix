@@ -11,7 +11,6 @@
   imports =
     [
       ./programming
-      ./shell
       ./misc.nix
       ./onedrive.nix
       ./xdg.nix

@@ -20,8 +20,6 @@
 
     games = lib.mkEnableOption "Game launchers";
 
-    terminalFun = lib.mkEnableOption "Various fun tui's";
-
     onedrive = lib.mkEnableOption "Manual sync for personal and uni onedrive";
 
     # TODO:

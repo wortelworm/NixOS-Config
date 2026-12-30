@@ -14,7 +14,6 @@
 
     onedrive = true;
     games = true;
-    terminalFun = true;
 
     self-hosting = {
       radicale = true;
