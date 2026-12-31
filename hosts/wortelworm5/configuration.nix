@@ -20,24 +20,26 @@
       syncthing = true;
     };
 
-    textEditors = {
-      helix.enable = true;
-      zed-editor = true;
-    };
-
-    programmingLanguages = {
-      rust = true;
-      typst = true;
-      cpp = true;
-      python = true;
-    };
-
     ensureInstalled.librariesWGPU = true;
   };
 
   hjem.users.wortelworm.wortel = {
     shell.enable = true;
     gui.enable = true;
+
+    programming = {
+      editors = {
+        helix = true;
+        zed = true;
+      };
+      languages = {
+        nix = true;
+        rust = true;
+        typst = true;
+        python = true;
+        cpp = true;
+      };
+    };
   };
 
   imports = [

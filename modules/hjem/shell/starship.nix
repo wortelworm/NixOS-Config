@@ -5,9 +5,10 @@
   ...
 }: let
   cfg = config.wortel.shell.starship;
+  tomlGenerate = (pkgs.formats.toml {}).generate;
 in {
   options.wortel.shell.starship = {
-    enable = lib.mkEnableOption "prompt aware of every language";
+    enable = lib.mkEnableOption "shell prompt aware of every language";
 
     fishIntegration = lib.mkOption {
       type = lib.types.bool;
@@ -29,7 +30,7 @@ in {
       preset-names = ["bracketed-segments" "nerd-font-symbols"];
       preset-contents = map (n: fromTOML (builtins.readFile "${pkgs.starship}/share/starship/presets/${n}.toml")) preset-names;
     in {
-      generator = (pkgs.formats.toml {}).generate "starship.toml";
+      generator = tomlGenerate "starship.toml";
       value = lib.foldr lib.recursiveUpdate {} preset-contents;
     };
   };

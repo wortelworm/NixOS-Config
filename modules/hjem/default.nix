@@ -6,5 +6,6 @@
   hjem.extraModules = [
     ./gui
     ./shell
+    ./programming
   ];
 }

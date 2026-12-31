@@ -23,7 +23,7 @@ in {
     ./zoxide.nix
   ];
 
-  config.wortel.shell = lib.mkIf cfg.enable {
+  config.wortel.shell = lib.mkIf cfg.enable (lib.mkDefault {
     carapace.enable = true;
     fish.enable = true;
     funs.enable = true;
@@ -31,5 +31,5 @@ in {
     starship.enable = true;
     yazi.enable = true;
     zoxide.enable = true;
-  };
+  });
 }

@@ -36,16 +36,24 @@ in {
       };
 
       functions = ''
-        function h --wraps y
-          cd (zoxide query $argv)
+        function h --wraps z
+          z $argv
           hx
         end
-        function zg --wraps y
-          cd (zoxide query $argv)
+        function zg --wraps z
+          z $argv
           lazygit
+        end
+        function zs --wraps z
+          z $argv
+          ns
         end
         function ns --wraps nix-shell
           nix-shell --command 'fish' $argv
+        end
+        function locate --wraps which
+          set -l file (which $argv)
+          and readlink -f $file
         end
       '';
 
