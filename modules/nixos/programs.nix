@@ -52,7 +52,6 @@
       firefox
       libreoffice-qt # qt version because I'm using kde
       keepassxc
-      alacritty
 
       # Package needed for dolphin to mount audio cd's
       libopus

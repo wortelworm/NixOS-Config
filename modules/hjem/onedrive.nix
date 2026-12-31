@@ -2,21 +2,27 @@
   config,
   lib,
   pkgs,
-  wortel,
   ...
-}: {
-  config = lib.mkIf wortel.onedrive {
+}: let
+  cfg = config.wortel.onedrive;
+in {
+  # Should really be moving everything to syncthing...
+  options.wortel.onedrive = {
+    enable = lib.mkEnableOption "onedrive together with 's' script for syncing both folders";
+  };
+
+  config = lib.mkIf cfg.enable {
     # Do manual sync using `onedrive --sync --confdir="~/.config/.."`
     # Start continual sync using `onedrive --monitor --confdir=..`
-    home.packages = with pkgs; [
+    packages = with pkgs; [
       onedrive
       (writeShellScriptBin "s" ''
-        onedrive --confdir="${config.xdg.configHome}/onedrive/personal" --sync
-        onedrive --confdir="${config.xdg.configHome}/onedrive/uni" --sync
+        onedrive --confdir="${config.xdg.config.directory}/onedrive/personal" --sync
+        onedrive --confdir="${config.xdg.config.directory}/onedrive/uni" --sync
       '')
     ];
 
-    xdg.configFile = let
+    xdg.config.files = let
       generateConfig = lib.generators.toKeyValue {
         mkKeyValue = name: value: ''${name} = "${value}"'';
       };

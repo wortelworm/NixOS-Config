@@ -6,6 +6,7 @@
   hjem.extraModules = [
     ./gui
     ./shell
+    ./onedrive.nix
     ./programming
   ];
 }

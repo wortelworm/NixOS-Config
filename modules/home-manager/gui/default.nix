@@ -1,16 +1,11 @@
 {
   lib,
-  pkgs,
   wortel,
   ...
 }: {
-  imports =
-    [
-      ./terminal.nix
-    ]
-    ++ lib.optionals wortel.niri [
-      ./niri.nix
-    ];
+  imports = lib.optionals wortel.niri [
+    ./niri.nix
+  ];
 
   programs.firefox = {
     enable = true;

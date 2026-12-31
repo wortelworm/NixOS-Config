@@ -10,9 +10,6 @@
 
   imports =
     [
-      ./programming
-      ./misc.nix
-      ./onedrive.nix
       ./xdg.nix
     ]
     ++ lib.optionals wortel.gui [

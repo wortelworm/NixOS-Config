@@ -12,7 +12,6 @@
     cosmic = true;
     niri = true;
 
-    onedrive = true;
     games = true;
 
     self-hosting = {
@@ -24,10 +23,12 @@
   };
 
   hjem.users.wortelworm.wortel = {
+    onedrive.enable = true;
     shell.enable = true;
     gui.enable = true;
 
     programming = {
+      git.enable = true;
       editors = {
         helix = true;
         zed = true;
